@@ -1,18 +1,18 @@
 #
 # Conditional build:
 %bcond_with	tests		# build with tests
-%define		kdeappsver	26.08.3
+%define		kdeappsver	26.12.0
 %define		qtver		6.5.0
 %define		kf5ver		6.0.0
 %define		kaname		konsole
 Summary:	KDE Terminal Emulator
 Name:		ka6-%{kaname}
-Version:	26.08.3
+Version:	26.12.0
 Release:	1
 License:	GPL v2+/LGPL v2.1+
 Group:		X11/Libraries
 Source0:	https://download.kde.org/stable/release-service/%{kdeappsver}/src/%{kaname}-%{version}.tar.xz
-# Source0-md5:	a1a1883b68e828c624a2e0ecd48be9b5
+# Source0-md5:	e36346a26f4df51d44d0cceb9d0f7f32
 URL:		http://www.kde.org/
 BuildRequires:	Qt6Core-devel >= %{qtver}
 BuildRequires:	Qt6DBus-devel >= %{qtver}
@@ -52,6 +52,7 @@ BuildRequires:	rpmbuild(macros) >= 1.736
 BuildRequires:	tar >= 1:1.22
 BuildRequires:	xorg-lib-libX11-devel
 BuildRequires:	xz
+Requires:	%{name}-data = %{version}-%{release}
 Requires:	Qt6Core >= %{qtver}
 Requires:	Qt6DBus >= %{qtver}
 Requires:	Qt6Multimedia >= %{qtver}
@@ -79,7 +80,6 @@ Requires:	kf6-ktextwidgets >= %{kf5ver}
 Requires:	kf6-kwidgetsaddons >= %{kf5ver}
 Requires:	kf6-kwindowsystem >= %{kf5ver}
 Requires:	kf6-kxmlgui >= %{kf5ver}
-Requires:	%{name}-data = %{version}-%{release}
 %requires_eq_to Qt6Core Qt6Core-devel
 Obsoletes:	ka5-%{kaname} < %{version}
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
@@ -178,6 +178,7 @@ rm -rf $RPM_BUILD_ROOT
 %files data -f %{kaname}.lang
 %defattr(644,root,root,755)
 %{_desktopdir}/org.kde.konsole.desktop
+%{_datadir}/config.kcfg/konsole.kcfg
 %{_datadir}/kglobalaccel/org.kde.konsole.desktop
 %{_datadir}/kio/servicemenus/konsolerun.desktop
 %{_datadir}/knotifications6/konsole.notifyrc
